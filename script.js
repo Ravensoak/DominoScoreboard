@@ -536,11 +536,11 @@ function renderRoundEntry(){
     const scorePadBtns = [1,2,3,4,6,8].map(v=>
       `<button type="button" class="score-pad-btn" aria-pressed="false" ${isActive?'':'disabled'} onclick="selectScorePad('${pl.id}',${v},this)">${v}</button>`
     ).join("");
-    return `<div class="player-round ${isActive?'is-active':'is-locked'}${isActive && animateNextPlayerTurn && !deferPlayerTurnAnimation?' turn-enter':''}" data-player-id="${pl.id}" aria-disabled="${isLocked}">
+    return `<div class="player-round ${isActive?'is-active':'is-locked'}${isActive && animateNextPlayerTurn && !deferPlayerTurnAnimation?' turn-enter':''}" data-player-id="${pl.id}" style="--player-color:${headerColor}" aria-disabled="${isLocked}">
       <div class="pr-head" style="--player-color:${headerColor};--player-text-color:${playerHeaderTextColor(headerColor)}">
         ${showAllCards ? `<button type="button" class="drag-handle" aria-label="Reorder ${escapeHtml(pl.name)}; use the up and down arrow keys" title="Drag to reorder players">⠿</button>` : ""}
         <div class="nm">${escapeHtml(pl.name)}</div>
-        <span class="dominoes-left" aria-label="${dominoesLeft} dominoes left to play">${dominoesLeft} left</span>
+        <span class="dominoes-left" aria-label="${dominoesLeft} dominoes remain to play">${dominoesLeft}<svg class="dominoes-left-icon" viewBox="0 0 16 20" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="13" height="17" rx="2"/><path d="M2 10h12"/><circle cx="5" cy="6" r=".8"/><circle cx="11" cy="14" r=".8"/></svg>remain</span>
         <span class="player-order">PLAYER ${String(index+1).padStart(2,"0")}</span>
       </div>
       <div class="pr-body">

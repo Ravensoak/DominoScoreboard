@@ -1807,6 +1807,13 @@ header h1 .pip {
 .history-graph-link:hover {
   text-decoration: underline;
 }
+.card .history-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.card .history-head .history-graph-link {
+  margin-left: 0;
+}
 .tile-collapse-toggle {
   flex: 0 0 28px;
   width: 28px;
@@ -2507,15 +2514,32 @@ body[data-theme="dark"] .cbtn:active {
 }
 .dominoes-left {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 5px 9px;
   border: 1px solid currentColor;
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--player-text-color, #223149);
   font-size: 12px;
   font-weight: 750;
   line-height: 1.2;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+.dominoes-left-icon {
+  width: 10px;
+  height: 13px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dominoes-left-icon circle {
+  fill: currentColor;
+  stroke: none;
 }
 body[data-theme="dark"] .player-round {
   background: linear-gradient(145deg, #1c2941, #172238);
@@ -3303,7 +3327,21 @@ body[data-theme="dark"] .leaderboard-head .target b {
 
 /* Tighten the bottom spacing around round entry cards. */
 #roundEntry {
-  padding-bottom: 8px;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+#roundEntry > .player-round {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 100%;
+  margin-bottom: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+#roundEntry > .player-round .pr-body {
+  flex: 1 1 auto;
 }
 #roundEntry .player-round .pr-foot {
   padding-bottom: 6px;
@@ -3311,17 +3349,30 @@ body[data-theme="dark"] .leaderboard-head .target b {
 
 
 #roundEntry .score-pad-section {
-  margin-top: 8px;
+  margin-top: 2px;
+}
+#roundEntry .player-round .pr-body {
+  padding-top: 6px;
+  background-color: var(--player-color, #e5ebf3) !important;
 }
 #roundEntry .player-round {
-  background: #f8fafc;
+  background: var(--player-color, #e5ebf3);
   border-color: #dce4ed;
   box-shadow: 0 1px 3px #2538580a;
 }
+#roundEntry .player-round .pr-head {
+  border-bottom: 0;
+}
 body[data-theme="dark"] #roundEntry .player-round {
-  background: #1b2638;
+  background: var(--player-color, #484d55);
   border-color: #34435a;
   box-shadow: 0 2px 6px #0002;
+}
+body[data-theme="dark"] #roundEntry .player-round .pr-body {
+  background-color: var(--player-color, #484d55) !important;
+}
+body[data-theme="dark"] #roundEntry .player-round .pr-head {
+  border-bottom-color: var(--player-color, #484d55);
 }
 .prow .tot {
   display: flex;
