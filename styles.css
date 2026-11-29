@@ -3183,7 +3183,7 @@ body[data-theme="dark"] .leaderboard-zoom { border-color: #52647d; }
 @media (max-width: 560px) {
   #standings.leaderboard-zoomed .player-name-text { font-size: 22.5px; }
   #standings .prow { gap: 2px; }
-  #standings .prow > div:nth-child(2) { flex: 0 1 auto !important; }
+  #standings .prow > div:nth-child(2) { flex: 1 1 0 !important; }
   #standings .prow .tot { margin-left: auto; }
   #standings .prow .away { width: 58px; flex: 0 0 58px; }
 }
