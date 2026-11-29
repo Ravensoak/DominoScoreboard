@@ -207,7 +207,7 @@ function scoreRows(includeCurrent=false){
     const members = indexes.map(index=>state.players[index]).filter(Boolean);
     return {
       id:`team-${teamIndex+1}`,
-      name:members.length ? members.map(player=>player.name).join(" & ") : `Team ${teamIndex+1}`,
+      name:members.length ? members.map(player=>player.name).join(" - ") : `Team ${teamIndex+1}`,
       total:members.reduce((sum,player)=>sum+totalFor(player.id)+(includeCurrent && hasScoreSelected(player.id)?roundScore(player.id):0),0),
       playerIndex:indexes[0],
       playerIds:members.map(player=>player.id),
@@ -367,7 +367,7 @@ function renderGameResults(){
 
   const winningScore = results[0].total;
   const winners = results.filter(result=>result.total === winningScore);
-  const winnerNames = winners.map(result=>escapeHtml(result.name)).join(" &amp; ");
+  const winnerNames = winners.map(result=>escapeHtml(result.name)).join(" - ");
   document.getElementById("resultsWinner").innerHTML = winners.length > 1
     ? `${winnerNames} tie with <b>${winningScore}</b> ${winningScore === 1 ? "point" : "points"}.`
     : `${winnerNames} wins with <b>${winningScore}</b> ${winningScore === 1 ? "point" : "points"}.`;
@@ -400,7 +400,7 @@ function renderWin(){
   if(!gameOver() || state.players.length === 0){ wrap.innerHTML = ""; return; }
   const high = highestTotal();
   const winnersList = scoreRows().filter(row => row.total === high);
-  const names = winnersList.map(row=>row.name).join(" & ");
+  const names = winnersList.map(row=>row.name).join(" - ");
   const txt = winnersList.length>1
     ? "🏆 Tie at " + high + "! " + names + " win"
     : "🏆 " + names + " wins with " + high + "!";
@@ -433,7 +433,7 @@ function renderStandings(){
     const pct = Math.min(100, tot/TARGET*100);
     const change = latestLeaderboardChange(pl);
     const nameHtml = state.gameType === "team"
-      ? `<span class="player-name-text team-player-names">${pl.members.map((member,index)=>`${index ? '<span class="team-name-join">&amp;</span>' : ""}<span class="team-member-name" data-player-id="${member.id}">${member.id===activeTurnId && !deferPlayerTurnAnimation ? turnIndicatorHtml : ""}<span class="team-member-label">${escapeHtml(member.name)}</span></span>`).join("")}</span>`
+      ? `<span class="player-name-text team-player-names">${pl.members.map((member,index)=>`${index ? '<span class="team-name-join"> - </span>' : ""}<span class="team-member-name" data-player-id="${member.id}">${member.id===activeTurnId && !deferPlayerTurnAnimation ? turnIndicatorHtml : ""}<span class="team-member-label">${escapeHtml(member.name)}</span></span>`).join("")}</span>`
       : `${isTurn && !deferPlayerTurnAnimation ? turnIndicatorHtml : ""}<span class="player-name-text">${escapeHtml(pl.name)}</span>`;
     const awayHtml = isOut ? '<b>OVER '+TARGET+'</b>'
                            : '<b>'+room+'</b><br>to '+TARGET;

@@ -231,7 +231,7 @@ section {
 .team-player-names {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 0;
   overflow: visible;
   text-overflow: clip;
 }

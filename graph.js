@@ -60,7 +60,7 @@ function drawGraph() {
   const graphPlayers = gameState?.gameType === "team"
     ? [[0,2],[1,3]].map((indexes,teamIndex)=>{
         const members = indexes.map(index=>players[index]).filter(Boolean);
-        return {id:`team-${teamIndex+1}`,name:members.length ? members.map(player=>player.name).join(" & ") : `Team ${teamIndex+1}`,members,index:indexes[0]};
+        return {id:`team-${teamIndex+1}`,name:members.length ? members.map(player=>player.name).join(" - ") : `Team ${teamIndex+1}`,members,index:indexes[0]};
       })
     : players.map((player,index)=>({id:player.id,name:player.name,members:[player],index}));
   const series = graphPlayers.map(({name,members,index}) => ({
@@ -90,7 +90,7 @@ function drawGraph() {
         roundNumber,
         total: item.total,
         scoreDelta,
-        eventName: lowestDominoIds ? "Lowest domino" : matchingEntries.map(entry=>entry.name).join(" & "),
+        eventName: lowestDominoIds ? "Lowest domino" : matchingEntries.map(entry=>entry.name).join(" - "),
         eventScore: scoreDelta,
         autoZero: matchingEntries.length > 0 && matchingEntries.every(entry=>entry.autoZero === true),
         turn: !lowestDominoIds,
