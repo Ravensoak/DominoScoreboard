@@ -206,6 +206,7 @@ section {
   color: #04220f;
 }
 .prow .nm {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -221,6 +222,7 @@ section {
   white-space: nowrap;
 }
 .team-member-name {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -244,19 +246,23 @@ section {
   flex: 0 0 auto;
 }
 .turn-indicator {
-  flex: 0 0 9px;
-  width: 9px;
-  height: 9px;
-  margin-left: 8px;
-  margin-right: 3px;
-  border-radius: 50%;
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  display: block;
+  width: auto;
+  height: 3px;
+  border-radius: 99px;
   background: var(--turn-color);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--turn-color) 55%, transparent);
-  animation: turnIndicatorPulse 1.5s ease-out infinite;
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--turn-color) 45%, transparent);
+  transform-origin: center;
+  animation: turnIndicatorPulseOut 1s ease-in-out infinite;
 }
-@keyframes turnIndicatorPulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--turn-color) 55%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--turn-color) 0%, transparent); }
+@keyframes turnIndicatorPulseOut {
+  0%, 100% { opacity: .55; transform: scaleX(.35); }
+  50% { opacity: 1; transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .turn-indicator {
@@ -3163,18 +3169,8 @@ body[data-theme="dark"] .leaderboard-zoom { border-color: #52647d; }
   margin-left: auto;
   text-align: right;
 }
-#standings.leaderboard-zoomed .turn-indicator {
-  width: 14px;
-  height: 14px;
-  flex-basis: 14px;
-  animation: turnIndicatorPulseZoom 1.15s ease-out infinite;
-}
-@keyframes turnIndicatorPulseZoom {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--turn-color) 75%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--turn-color) 0%, transparent); }
-}
 @media (prefers-reduced-motion: reduce) {
-  #standings.leaderboard-zoomed .turn-indicator { animation: none; }
+  #standings .turn-indicator { animation: none; }
 }
 #standings.leaderboard-zoomed .recent-score { font-size: 20px; }
 #standings.leaderboard-zoomed .recent-score span { font-size: 18px; }
