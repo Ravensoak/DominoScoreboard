@@ -3378,7 +3378,14 @@ body[data-theme="dark"] #roundEntry .player-round .pr-head {
   display: flex;
   align-items: baseline;
   gap: 6px;
+  flex: 0 0 96px;
+  width: 96px;
+  justify-content: flex-end;
   line-height: 1;
+}
+#standings.leaderboard-zoomed .prow .tot {
+  flex-basis: 148px;
+  width: 148px;
 }
 .prow .tot-value {
   font-size: inherit;

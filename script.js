@@ -939,6 +939,22 @@ function closeFirstOutNotice(){
   backdrop.classList.remove("show");
   backdrop.hidden = true;
 }
+function announceNextRoundStart(){
+  if(localStorage.getItem(SPEAK_PLAYER_NAME_KEY) === "false" || !("speechSynthesis" in window)) return;
+  const roundAnnouncement = configureSpeechUtterance(new SpeechSynthesisUtterance(`Round number ${state.rounds.length + 1}`));
+  roundAnnouncement.onend = ()=>{
+    const starter = state.players.find(player=>player.id===state.roundStarterId);
+    if(!starter) return;
+    const startAnnouncement = configureSpeechUtterance(new SpeechSynthesisUtterance(`${starter.name}, your turn to start`));
+    window.speechSynthesis.speak(startAnnouncement);
+  };
+  window.speechSynthesis.speak(roundAnnouncement);
+}
+function continueAfterFirstOut(){
+  closeFirstOutNotice();
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  announceNextRoundStart();
+}
 
 function groupKey(names){ return names.map(n=>n.trim().toLowerCase()).sort().join("\u0001"); }
 function rememberGroup(){
@@ -1082,14 +1098,7 @@ function confirmLowestDominoRound(){
       window.speechSynthesis.cancel();
       const announcement = configureSpeechUtterance(new SpeechSynthesisUtterance(`${selectedNames.join(", ")}, one for his nob`));
       announcement.onend = ()=>{
-        const roundAnnouncement = configureSpeechUtterance(new SpeechSynthesisUtterance(`Round number ${state.rounds.length + 1}`));
-        roundAnnouncement.onend = ()=>{
-          const starter = state.players.find(player=>player.id===state.roundStarterId);
-          if(!starter) return;
-          const startAnnouncement = configureSpeechUtterance(new SpeechSynthesisUtterance(`${starter.name}, your turn to start`));
-          window.speechSynthesis.speak(startAnnouncement);
-        };
-        window.speechSynthesis.speak(roundAnnouncement);
+        announceNextRoundStart();
       };
       window.speechSynthesis.speak(announcement);
     }
@@ -1139,7 +1148,7 @@ document.getElementById("scorecardRedo").onclick = redoScorecardAction;
 document.getElementById("endRoundBtn").onclick = openLowestDominoDialog;
 document.getElementById("cancelLowestDomino").onclick = closeLowestDominoDialog;
 document.getElementById("confirmLowestDomino").onclick = confirmLowestDominoRound;
-document.getElementById("continueFirstOut").onclick = closeFirstOutNotice;
+document.getElementById("continueFirstOut").onclick = continueAfterFirstOut;
 document.querySelectorAll(".tile-collapse-toggle").forEach(button=>{
   button.addEventListener("click",()=>{
     const panel = document.getElementById(button.dataset.collapseTarget);
