@@ -3523,8 +3523,23 @@ body.scoreboard-page:not([data-theme="dark"]) {
   background: radial-gradient(ellipse at 50% -20%, #f3f6fa 0%, #e9eef5 52%, #e2e9f1 100%);
 }
 @media (max-width: 560px) {
+  .scorecards-head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .scorecards-head #roundTitle {
+    flex: 0 0 100%;
+    line-height: 1.2;
+  }
   .scorecards-head #roundTitle .round-title-detail {
     display: block;
+    white-space: nowrap;
+  }
+  .scorecards-head .scorecard-history-controls {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
   }
   .scorecard-history-controls { gap: 3px; }
   .scorecard-history-controls .btn.small {
