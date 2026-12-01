@@ -3267,13 +3267,14 @@ body[data-theme="dark"] .leaderboard-head .target b {
 }
 @media (max-width: 560px) {
   .leaderboard-zoom {
-    flex-basis: 28px;
-    width: 28px;
-    height: 28px;
+    flex-basis: 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
   }
   .leaderboard-zoom-icon {
-    width: 17px;
-    height: 17px;
+    width: 14px;
+    height: 14px;
   }
   .leaderboard-meta { gap: 6px; }
   .leaderboard-head .game-status { padding-right: 0; }
