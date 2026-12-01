@@ -3278,6 +3278,16 @@ body[data-theme="dark"] .leaderboard-head .target b {
   }
   .leaderboard-meta { gap: 6px; }
   .leaderboard-head .game-status { padding-right: 0; }
+  .leaderboard-head .target {
+    padding: 4px 7px 4px 9px;
+    gap: 7px;
+    font-size: 9px;
+  }
+  .leaderboard-head .target b {
+    min-width: 26px;
+    padding: 2px 6px;
+    font-size: 12px;
+  }
   .leaderboard-meta .game-status {
     white-space: normal;
   }
@@ -3316,13 +3326,14 @@ body[data-theme="dark"] .leaderboard-head .target b {
     margin-left: auto;
   }
   .leaderboard-head .target {
-    padding: 4px 8px;
-    gap: 6px;
-    font-size: 11px;
+    padding: 3px 6px 3px 7px;
+    gap: 5px;
+    font-size: 8px;
   }
   .leaderboard-head .target b {
-    min-width: 30px;
-    font-size: 14px;
+    min-width: 23px;
+    padding: 2px 5px;
+    font-size: 11px;
   }
   .leaderboard-head .game-status {
     flex: 0 1 auto;
