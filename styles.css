@@ -3523,6 +3523,9 @@ body.scoreboard-page:not([data-theme="dark"]) {
   background: radial-gradient(ellipse at 50% -20%, #f3f6fa 0%, #e9eef5 52%, #e2e9f1 100%);
 }
 @media (max-width: 560px) {
+  .scorecards-head #roundTitle .round-title-detail {
+    display: block;
+  }
   .scorecard-history-controls { gap: 3px; }
   .scorecard-history-controls .btn.small {
     min-width: 0;
