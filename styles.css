@@ -3266,6 +3266,17 @@ body[data-theme="dark"] .leaderboard-head .target b {
   white-space: nowrap;
 }
 @media (max-width: 560px) {
+  .leaderboard-zoom {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+  }
+  .leaderboard-zoom-icon {
+    width: 17px;
+    height: 17px;
+  }
+  .leaderboard-meta { gap: 6px; }
+  .leaderboard-head .game-status { padding-right: 0; }
   .leaderboard-meta .game-status {
     white-space: normal;
   }
@@ -3300,7 +3311,7 @@ body[data-theme="dark"] .leaderboard-head .target b {
   .leaderboard-meta {
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 4px;
     margin-left: auto;
   }
   .leaderboard-head .target {
