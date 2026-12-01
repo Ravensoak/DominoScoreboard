@@ -3533,7 +3533,6 @@ body.scoreboard-page:not([data-theme="dark"]) {
     line-height: 1.2;
   }
   .scorecards-head #roundTitle .round-title-detail {
-    display: block;
     white-space: nowrap;
   }
   .scorecards-head .scorecard-history-controls {
