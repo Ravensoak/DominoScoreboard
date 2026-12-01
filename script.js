@@ -884,6 +884,7 @@ function selectScorePad(id,v,sourceButton){
   if(firstOutPlayerId){
     commitRound([],firstOutPlayerId);
     showFirstOutNotice(firstOutPlayerId);
+    announceFirstOut(firstOutPlayerId);
     animateScoreToLeaderboard(score,sourceRect,leaderboardRowId,previousTotal,nextTotal);
     return;
   }
@@ -933,6 +934,13 @@ function showFirstOutNotice(playerId){
   backdrop.hidden = false;
   backdrop.classList.add("show");
   document.getElementById("continueFirstOut").focus();
+}
+function announceFirstOut(playerId){
+  if(localStorage.getItem(SPEAK_PLAYER_NAME_KEY) === "false" || !("speechSynthesis" in window)) return;
+  const player = state.players.find(item=>item.id===playerId);
+  if(!player?.name) return;
+  const announcement = configureSpeechUtterance(new SpeechSynthesisUtterance(`${player.name} is first out, 1 point is awarded`));
+  window.speechSynthesis.speak(announcement);
 }
 function closeFirstOutNotice(){
   const backdrop = document.getElementById("firstOutBackdrop");
