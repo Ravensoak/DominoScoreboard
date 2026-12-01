@@ -3525,15 +3525,21 @@ body.scoreboard-page:not([data-theme="dark"]) {
 @media (max-width: 560px) {
   .scorecards-head {
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
   }
   .scorecards-head #roundTitle {
-    flex: 0 0 100%;
+    flex: 1 1 auto;
     line-height: 1.2;
+    font-size: 13px;
+    white-space: nowrap;
   }
   .scorecards-head #roundTitle .round-title-detail {
     white-space: nowrap;
+  }
+  .scorecards-head #endRoundBtn {
+    flex: 0 0 auto;
+    margin-left: auto;
   }
   .scorecards-head .scorecard-history-controls {
     width: 100%;
